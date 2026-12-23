@@ -52,3 +52,8 @@ ghmc:
 
 collect-ghmc:
 	$(PY) -m local_elections_telangana.collect.ghmc
+
+.PHONY: year-first
+OUT ?= dist/year-first
+year-first:
+	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .
